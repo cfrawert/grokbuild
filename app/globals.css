@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist), "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), Palatino, "Iowan Old Style", serif;
+  --color-night: #0c1016;
+  --color-panel: #161c25;
+  --color-ink: #f3ead8;
+  --color-muted: #a39886;
+  --color-gold: #e4b15a;
+  --color-line: #2c3340;
+}
+
+html {
+  background: #0c1016;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--color-ink);
+  background:
+    radial-gradient(1100px 480px at 8% -12%, rgba(228, 177, 90, 0.09), transparent 55%),
+    radial-gradient(800px 420px at 100% -8%, rgba(88, 118, 148, 0.14), transparent 48%),
+    #0c1016;
+}
+
+::selection {
+  background: #e4b15a;
+  color: #0c1016;
+}
+
+:focus-visible {
+  outline: 2px solid #e4b15a;
+  outline-offset: 3px;
+}
+
+input,
+textarea {
+  color-scheme: dark;
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.65'/></svg>");
+}
+
+.rise {
+  animation: rise 0.38s ease;
+}
+
+.poster-in {
+  animation: fadeup 0.5s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeup {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .poster-in {
+    animation: none;
+  }
+}
